@@ -4,6 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Operate pressure-powered underwater machinery, manage hearth temperatures, and survive two challenging missions in Nautilus Bellows.">
+    <meta name="theme-color" content="#07131d">
     <title>Nautilus Bellows | G1378</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -34,8 +36,8 @@
 
             <div class="menu-line"></div>
 
-            <button id="playBtn" class="primary-btn">INITIALIZE MISSION ↗</button>
-            <button id="instructionsBtn" class="secondary-btn">MISSION MANUAL</button>
+            <button type="button" id="playBtn" class="primary-btn">INITIALIZE MISSION ↗</button>
+            <button type="button" id="instructionsBtn" class="secondary-btn">MISSION MANUAL</button>
 
             <div class="menu-footer">
                 TWO MISSIONS <span>◆</span> PRESSURE MANAGEMENT <span>◆</span> SURVIVAL
@@ -49,7 +51,7 @@
             <div class="eyebrow">MISSION DATABASE</div>
             <h2>SELECT YOUR <span>MISSION</span></h2>
 
-            <button class="level-card" id="level1Btn">
+            <button type="button" class="level-card" id="level1Btn">
                 <div class="level-number">01</div>
                 <div>
                     <h3>THE FIRST IGNITION</h3>
@@ -59,7 +61,7 @@
                 <span class="arrow">→</span>
             </button>
 
-            <button class="level-card" id="level2Btn">
+            <button type="button" class="level-card" id="level2Btn">
                 <div class="level-number danger">02</div>
                 <div>
                     <h3>CRUSHING DEPTH</h3>
@@ -69,7 +71,7 @@
                 <span class="arrow">→</span>
             </button>
 
-            <button id="levelBackBtn" class="secondary-btn">← BACK</button>
+            <button type="button" id="levelBackBtn" class="secondary-btn">← BACK</button>
         </div>
     </section>
 
@@ -95,8 +97,8 @@
                 <div><b>P</b><span>Pause</span></div>
             </div>
 
-            <button id="startLevelBtn" class="primary-btn">START MISSION →</button>
-            <button id="instructionBackBtn" class="secondary-btn">← BACK</button>
+            <button type="button" id="startLevelBtn" class="primary-btn">START MISSION →</button>
+            <button type="button" id="instructionBackBtn" class="secondary-btn">← BACK</button>
         </div>
     </section>
 
@@ -132,8 +134,8 @@
             </div>
 
             <div class="canvas-container">
-                <canvas id="gameCanvas" width="1100" height="560"></canvas>
-                <div id="floatingMessage" class="floating-message"></div>
+                <canvas id="gameCanvas" width="1100" height="560" role="img" aria-label="Underwater machinery simulation showing bellows nodes and connected forge hearths"></canvas>
+                <div id="floatingMessage" class="floating-message" role="status" aria-live="polite" aria-atomic="true"></div>
             </div>
 
             <div class="machine-controls">
@@ -152,11 +154,11 @@
                 </div>
 
                 <div class="action-buttons">
-                    <button id="pumpBtn" class="action-btn pump">SPACE · COMPRESS</button>
-                    <button id="supplyBtn" class="action-btn supply">E · SUPPLY</button>
+                    <button type="button" id="pumpBtn" class="action-btn pump">SPACE · COMPRESS</button>
+                    <button type="button" id="supplyBtn" class="action-btn supply">E · SUPPLY</button>
                 </div>
 
-                <button id="pauseBtn" class="pause-btn">Ⅱ</button>
+                <button type="button" id="pauseBtn" class="pause-btn">Ⅱ</button>
             </div>
 
             <div class="hearth-grid" id="hearthGrid"></div>
@@ -173,9 +175,9 @@
             <div class="eyebrow">SYSTEM SUSPENDED</div>
             <h2>MISSION <span>PAUSED</span></h2>
             <p>Your underwater machinery is temporarily suspended.</p>
-            <button id="resumeBtn" class="primary-btn">RESUME MISSION</button>
-            <button id="pauseInstructionsBtn" class="secondary-btn">VIEW INSTRUCTIONS</button>
-            <button id="quitBtn" class="secondary-btn">EXIT TO MENU</button>
+            <button type="button" id="resumeBtn" class="primary-btn">RESUME MISSION</button>
+            <button type="button" id="pauseInstructionsBtn" class="secondary-btn">VIEW INSTRUCTIONS</button>
+            <button type="button" id="quitBtn" class="secondary-btn">EXIT TO MENU</button>
         </div>
     </section>
 
@@ -191,9 +193,9 @@
                 <div><small>BEST COMBO</small><strong id="finalCombo">x0</strong></div>
             </div>
 
-            <button id="nextLevelBtn" class="primary-btn">NEXT MISSION →</button>
-            <button id="retryBtn" class="secondary-btn">RESTART LEVEL</button>
-            <button id="endMenuBtn" class="secondary-btn">MAIN MENU</button>
+            <button type="button" id="nextLevelBtn" class="primary-btn">NEXT MISSION →</button>
+            <button type="button" id="retryBtn" class="secondary-btn">RESTART LEVEL</button>
+            <button type="button" id="endMenuBtn" class="secondary-btn">MAIN MENU</button>
         </div>
     </section>
 
