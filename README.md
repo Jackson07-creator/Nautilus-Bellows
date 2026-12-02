@@ -53,3 +53,12 @@ No package installation or build step is required.
 
 **Project:** Nautilus Bellows  
 **Project code:** G1378
+
+## Project documentation
+
+- [Testing guide](TESTING.md) – manual gameplay and regression checks.
+- [Project structure](PROJECT_STRUCTURE.md) – overview of the source files and runtime flow.
+- [Contributing guide](CONTRIBUTING.md) – suggested workflow for making and checking changes.
+- [Changelog](CHANGELOG.md) – notable project updates.
+
+Mission reports also show the best score saved by the current browser. If browser storage is unavailable, the mission report still appears, but the best score cannot be retained.
