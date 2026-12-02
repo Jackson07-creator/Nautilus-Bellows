@@ -759,3 +759,48 @@ button:disabled {
     cursor: not-allowed;
     opacity: 0.55;
 }
+
+@media (max-width: 420px) {
+    .top-brand {
+        gap: 9px;
+        padding: 0 10px;
+    }
+
+    .top-brand h2 {
+        font-size: 12px;
+        letter-spacing: 1px;
+    }
+
+    .top-brand small {
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+    .brand-icon {
+        font-size: 24px;
+    }
+
+    .online-status {
+        font-size: 7px;
+        letter-spacing: 0;
+    }
+
+    .instruction-panel,
+    .small-panel {
+        padding: 16px;
+    }
+
+    .mission-bar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .result-stats {
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .result-stats > div {
+        flex: 1 1 90px;
+    }
+}
