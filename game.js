@@ -679,6 +679,7 @@ function updateHUD() {
 
     $("pressureFill").style.width =
         h.pressure + "%";
+    $("pressureFill").setAttribute("aria-valuenow", String(Math.round(h.pressure)));
 
     $("pressureValue").textContent =
         Math.round(h.pressure) + "%";
