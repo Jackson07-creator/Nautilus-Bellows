@@ -454,6 +454,14 @@ $("pauseBtn").onclick = pauseGame;
 document.addEventListener("keydown", e => {
     if (e.repeat) return;
 
+    // Let focused buttons handle Space through their native click behaviour.
+    // This prevents a keyboard action and a button click from firing together.
+    const focusedButton = e.target instanceof Element
+        ? e.target.closest("button")
+        : null;
+
+    if (e.code === "Space" && focusedButton) return;
+
     if (e.code === "Space") {
         if (running && !paused) {
             e.preventDefault();
