@@ -670,12 +670,16 @@ function updateHUD() {
     $("selectedName").textContent =
         "BELLOWS 0" + (selected + 1);
 
+    const data = settings[level];
+
     $("selectedStatus").textContent =
         isBlocked(selected)
             ? "DEPTH GRADIENT BLOCKED"
             : h.pressure >= 100
                 ? "BLADDER FULL"
-                : "READY FOR COMPRESSION";
+                : h.pressure >= data.pressureCost
+                    ? "READY TO SUPPLY"
+                    : "READY FOR COMPRESSION";
 
     $("pressureFill").style.width =
         h.pressure + "%";
