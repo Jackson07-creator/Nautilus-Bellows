@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nautilus Bellows | G1378</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="ocean-background"></div>
+    <div class="scanlines"></div>
+
+    <header class="top-brand">
+        <div class="brand-icon">◈</div>
+        <div>
+            <h2>NAUTILUS <span>BELLOWS</span></h2>
+            <small>ABYSSAL INDUSTRIAL SYSTEMS // G1378</small>
+        </div>
+        <div class="online-status">
+            <span class="status-dot"></span> SYSTEM ONLINE
+        </div>
+    </header>
+
+    <!-- MAIN MENU -->
+    <section id="menuScreen" class="screen">
+        <div class="menu-content">
+            <div class="eyebrow">DEEP SEA ENGINEERING DIVISION</div>
+            <h1>NAUTILUS<br><span>BELLOWS</span></h1>
+            <p class="subtitle">
+                THE DEEP IS COLD. KEEP THE FORGES ALIVE.
+            </p>
+
+            <div class="menu-line"></div>
+
+            <button id="playBtn" class="primary-btn">INITIALIZE MISSION ↗</button>
+            <button id="instructionsBtn" class="secondary-btn">MISSION MANUAL</button>
+
+            <div class="menu-footer">
+                TWO MISSIONS <span>◆</span> PRESSURE MANAGEMENT <span>◆</span> SURVIVAL
+            </div>
+        </div>
+    </section>
+
+    <!-- LEVEL SELECTION -->
+    <section id="levelScreen" class="screen hidden">
+        <div class="panel">
+            <div class="eyebrow">MISSION DATABASE</div>
+            <h2>SELECT YOUR <span>MISSION</span></h2>
+
+            <button class="level-card" id="level1Btn">
+                <div class="level-number">01</div>
+                <div>
+                    <h3>THE FIRST IGNITION</h3>
+                    <p>Training chamber · Two hearths</p>
+                    <small>DIFFICULTY: BEGINNER</small>
+                </div>
+                <span class="arrow">→</span>
+            </button>
+
+            <button class="level-card" id="level2Btn">
+                <div class="level-number danger">02</div>
+                <div>
+                    <h3>CRUSHING DEPTH</h3>
+                    <p>Advanced chamber · Four hearths</p>
+                    <small>DIFFICULTY: HARD</small>
+                </div>
+                <span class="arrow">→</span>
+            </button>
+
+            <button id="levelBackBtn" class="secondary-btn">← BACK</button>
+        </div>
+    </section>
+
+    <!-- LEVEL INSTRUCTIONS -->
+    <section id="instructionScreen" class="screen hidden">
+        <div class="panel instruction-panel">
+            <div class="eyebrow" id="instructionEyebrow">MISSION BRIEFING</div>
+            <h2 id="instructionTitle">THE FIRST IGNITION</h2>
+            <p id="instructionDescription" class="instruction-description"></p>
+
+            <div class="objective-box">
+                <h3>◆ MISSION OBJECTIVE</h3>
+                <p id="instructionObjective"></p>
+            </div>
+
+            <h3 class="section-heading">HOW TO COMPLETE THIS LEVEL</h3>
+            <ol id="instructionSteps"></ol>
+
+            <div class="controls-grid">
+                <div><b>SPACE</b><span>Compress air</span></div>
+                <div><b>E</b><span>Supply hearth</span></div>
+                <div><b>1–4</b><span>Select node</span></div>
+                <div><b>P</b><span>Pause</span></div>
+            </div>
+
+            <button id="startLevelBtn" class="primary-btn">START MISSION →</button>
+            <button id="instructionBackBtn" class="secondary-btn">← BACK</button>
+        </div>
+    </section>
+
+    <!-- GAME SCREEN -->
+    <section id="gameScreen" class="screen hidden">
+        <div class="game-wrapper">
+
+            <div class="game-hud">
+                <div class="hud-block">
+                    <small>ACTIVE MISSION</small>
+                    <strong id="hudLevel">LEVEL 01</strong>
+                </div>
+
+                <div class="timer-block">
+                    <small>REMAINING TIME</small>
+                    <strong id="timer">90.0</strong>
+                </div>
+
+                <div class="hud-block right">
+                    <small>COMBO</small>
+                    <strong id="combo">x0</strong>
+                </div>
+
+                <div class="hud-block right">
+                    <small>SCORE</small>
+                    <strong id="score">00000</strong>
+                </div>
+            </div>
+
+            <div class="mission-bar">
+                <span id="missionText">KEEP BOTH HEARTHS ALIVE</span>
+                <span id="hazardText">DEPTH GRADIENT: INACTIVE</span>
+            </div>
+
+            <div class="canvas-container">
+                <canvas id="gameCanvas" width="1100" height="560"></canvas>
+                <div id="floatingMessage" class="floating-message"></div>
+            </div>
+
+            <div class="machine-controls">
+                <div class="selected-info">
+                    <small>SELECTED UNIT</small>
+                    <strong id="selectedName">BELLOWS 01</strong>
+                    <span id="selectedStatus">READY FOR COMPRESSION</span>
+                </div>
+
+                <div class="pressure-display">
+                    <small>BLADDER PRESSURE</small>
+                    <div class="meter">
+                        <div id="pressureFill" class="meter-fill"></div>
+                    </div>
+                    <strong id="pressureValue">0%</strong>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="pumpBtn" class="action-btn pump">SPACE · COMPRESS</button>
+                    <button id="supplyBtn" class="action-btn supply">E · SUPPLY</button>
+                </div>
+
+                <button id="pauseBtn" class="pause-btn">Ⅱ</button>
+            </div>
+
+            <div class="hearth-grid" id="hearthGrid"></div>
+
+            <div class="bottom-hint">
+                SELECT A MACHINE · COMPRESS AIR · SUPPLY THE FORGE
+            </div>
+        </div>
+    </section>
+
+    <!-- PAUSE SCREEN -->
+    <section id="pauseScreen" class="screen overlay-screen hidden">
+        <div class="panel small-panel">
+            <div class="eyebrow">SYSTEM SUSPENDED</div>
+            <h2>MISSION <span>PAUSED</span></h2>
+            <p>Your underwater machinery is temporarily suspended.</p>
+            <button id="resumeBtn" class="primary-btn">RESUME MISSION</button>
+            <button id="pauseInstructionsBtn" class="secondary-btn">VIEW INSTRUCTIONS</button>
+            <button id="quitBtn" class="secondary-btn">EXIT TO MENU</button>
+        </div>
+    </section>
+
+    <!-- END SCREEN -->
+    <section id="endScreen" class="screen overlay-screen hidden">
+        <div class="panel small-panel">
+            <div class="eyebrow" id="endEyebrow">MISSION REPORT</div>
+            <h1 id="endTitle">MISSION COMPLETE</h1>
+            <p id="endDescription"></p>
+
+            <div class="result-stats">
+                <div><small>FINAL SCORE</small><strong id="finalScore">0</strong></div>
+                <div><small>BEST COMBO</small><strong id="finalCombo">x0</strong></div>
+            </div>
+
+            <button id="nextLevelBtn" class="primary-btn">NEXT MISSION →</button>
+            <button id="retryBtn" class="secondary-btn">RESTART LEVEL</button>
+            <button id="endMenuBtn" class="secondary-btn">MAIN MENU</button>
+        </div>
+    </section>
+
+    <script src="game.js"></script>
+</body>
+</html>
