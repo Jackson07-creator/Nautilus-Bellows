@@ -743,12 +743,26 @@ function endGame(won) {
     $("finalScore").textContent = score;
     $("finalCombo").textContent = "x" + bestCombo;
 
-    const previousBest = Number(
-        localStorage.getItem("nautilusBest") || 0
-    );
+    let personalBest = score;
 
-    if (score > previousBest) {
-        localStorage.setItem("nautilusBest", score);
+    // Keep the mission report usable if browser storage is unavailable.
+    try {
+        const previousBest = Number(
+            localStorage.getItem("nautilusBest") || 0
+        );
+
+        personalBest = Math.max(score, previousBest);
+
+        if (score > previousBest) {
+            localStorage.setItem("nautilusBest", String(score));
+        }
+    } catch (error) {
+        console.warn("Personal best could not be saved in this browser.", error);
+    }
+
+    const personalBestElement = $("personalBest");
+    if (personalBestElement) {
+        personalBestElement.textContent = personalBest;
     }
 
     showScreen("endScreen");
